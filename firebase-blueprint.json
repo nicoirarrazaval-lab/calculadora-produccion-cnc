@@ -1,0 +1,267 @@
+{
+  "entities": {
+    "Worker": {
+      "title": "Worker",
+      "description": "Public plant production operator profile without PII",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["ROUTER", "IMPRESION"],
+          "maxLength": 20
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": ["id", "name", "role", "isPublic", "updatedAt", "updatedByUid"]
+    },
+    "WorkerContact": {
+      "title": "WorkerContact",
+      "description": "Private PII contact information for a worker (phone and internal notes)",
+      "type": "object",
+      "properties": {
+        "workerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "maxLength": 64
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": ["workerId", "phone", "notes", "updatedAt", "updatedByUid"]
+    },
+    "WeekPlan": {
+      "title": "WeekPlan",
+      "description": "Weekly Monday-to-Friday shift assignment schedule",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "maxLength": 32
+        },
+        "weekNumber": {
+          "type": "number"
+        },
+        "year": {
+          "type": "number"
+        },
+        "startDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "endDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "assignments": {
+          "type": "object",
+          "description": "Map of ShiftId (AM, PM, NOCHE, NORMAL) to array of worker IDs"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "weekNumber",
+        "year",
+        "startDate",
+        "endDate",
+        "label",
+        "notes",
+        "assignments",
+        "isPublic",
+        "updatedAt",
+        "updatedByUid"
+      ]
+    },
+    "ShiftConfigDoc": {
+      "title": "ShiftConfigDoc",
+      "description": "Global shift schedules and transfer rules",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "maxLength": 32
+        },
+        "definitions": {
+          "type": "object",
+          "description": "Map of shift definitions keyed by AM, PM, NOCHE, NORMAL"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": ["id", "definitions", "isPublic", "updatedAt", "updatedByUid"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile for access management",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "EditorRole": {
+      "title": "EditorRole",
+      "description": "Authorized editor record managed by Admin",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "grantedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "grantedBy", "createdAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Administrator record",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/workers/{workerId}": {
+      "schema": { "$ref": "#/entities/Worker" },
+      "description": "Public roster of plant operators (no PII)"
+    },
+    "/workerContacts/{workerId}": {
+      "schema": { "$ref": "#/entities/WorkerContact" },
+      "description": "Private phone numbers and notes for workers (editors/admins only)"
+    },
+    "/weeks/{weekId}": {
+      "schema": { "$ref": "#/entities/WeekPlan" },
+      "description": "Weekly shift plans and assignments"
+    },
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/ShiftConfigDoc" },
+      "description": "Global shift schedule definitions"
+    },
+    "/userProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Registered user profiles for access control"
+    },
+    "/editors/{userId}": {
+      "schema": { "$ref": "#/entities/EditorRole" },
+      "description": "Authorized editors granted write access by Admin"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Administrator role registry"
+    }
+  }
+}
